@@ -1,190 +1,264 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MILLAT GAMING</title>
-
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #080d19;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    background: #101a2e;
-    padding: 22px 15px;
-    text-align: center;
-    border-bottom: 1px solid #19365b;
-}
-
-header h1 {
-    color: #38bdf8;
-    font-size: 30px;
-    letter-spacing: 2px;
-}
-
-header p {
-    color: #9db4ce;
-    margin-top: 7px;
-}
-
-.hero {
-    text-align: center;
-    padding: 55px 18px;
-    background: linear-gradient(140deg, #101e38, #080d19);
-}
-
-.hero h2 {
-    font-size: 34px;
-    margin-bottom: 15px;
-}
-
-.hero h2 span {
-    color: #38bdf8;
-}
-
-.hero p {
-    color: #b8c9dc;
-    line-height: 1.7;
-}
-
-.coins {
-    background: #12233c;
-    border: 1px solid #24517b;
-    border-radius: 15px;
-    padding: 18px;
-    margin: 25px auto;
-    max-width: 280px;
-}
-
-.coins h3 {
-    color: #38bdf8;
-    margin-bottom: 8px;
-}
-
-.coins strong {
-    font-size: 28px;
-}
-
-.section {
-    padding: 25px 15px;
-}
-
-.section h2 {
-    margin-bottom: 20px;
-    color: #38bdf8;
-}
-
-.games {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.game {
-    background: #142039;
-    border: 1px solid #223c60;
-    border-radius: 15px;
-    padding: 25px 10px;
-    text-align: center;
-}
-
-.game .emoji {
-    font-size: 38px;
-    margin-bottom: 12px;
-}
-
-.game h3 {
-    margin-bottom: 15px;
-}
-
-button {
-    background: #38bdf8;
-    color: #06111f;
-    border: none;
-    border-radius: 9px;
-    padding: 11px 18px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-footer {
-    text-align: center;
-    padding: 25px 10px;
-    color: #8295ae;
-    border-top: 1px solid #19365b;
-    margin-top: 30px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:24px 12px;background:#0c1c30;border-bottom:2px solid #00d9ff}
+header h1{color:#00d9ff;margin:0;font-size:30px}
+header p{color:#b9c8d8}
+.coins{background:#132a40;border:1px solid #00d9ff;border-radius:20px;padding:10px 18px;display:inline-block;color:#ffd54a;font-weight:bold}
+main{max-width:850px;margin:auto;padding:18px}
+h2{color:#00d9ff}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#10243a;border:1px solid #24445f;border-radius:14px;padding:18px;text-align:center}
+.card h3{margin:8px 0;color:#fff}
+button{background:#00bde8;color:#001522;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;font-size:15px;cursor:pointer;margin:5px}
+button:active{transform:scale(.96)}
+.game{display:none;margin-top:20px;background:#10243a;border:1px solid #00bde8;border-radius:15px;padding:18px;text-align:center}
+.game.active{display:block}
+.back{background:#33485e;color:white}
+#arena{height:280px;background:#07111f;border:1px solid #31506b;border-radius:12px;position:relative;overflow:hidden;margin:15px 0}
+#target{position:absolute;border-radius:50%;width:52px;height:52px;background:#ff405d;color:white;font-size:27px;padding:0}
+#puzzle{display:grid;grid-template-columns:repeat(3,75px);gap:6px;justify-content:center;margin:18px auto}
+.tile{height:65px;font-size:22px;margin:0;padding:0}
+.empty{background:#07111f;border:1px dashed #54718c}
+.dice{font-size:60px;margin:15px}
+.question{font-size:19px;margin:20px 0}
+.answer{display:block;width:100%;max-width:300px;margin:8px auto}
+footer{text-align:center;color:#8094a9;padding:25px}
+@media(max-width:430px){.games{grid-template-columns:1fr 1fr}.card{padding:12px 5px}#puzzle{grid-template-columns:repeat(3,65px)}.tile{height:60px}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>MILLAT GAMING</h1>
-    <p>Play • Enjoy • Have Fun</p>
+<h1>🎮 MILLAT GAMING</h1>
+<p>Play • Enjoy • Earn Virtual Coins</p>
+<div class="coins">🪙 Coins: <span id="coins">1000</span></div>
 </header>
 
-<section class="hero">
-    <h2>WELCOME TO <span>MILLAT</span></h2>
-    <p>Your Gaming World Starts Here!</p>
+<main>
+<h2>🎯 Choose Your Game</h2>
+<div class="games">
+<div class="card"><div style="font-size:35px">🎯</div><h3>Lucky Target</h3><button onclick="openGame('lucky')">Play Now</button></div>
+<div class="card"><div style="font-size:35px">🧩</div><h3>Puzzle Game</h3><button onclick="openGame('puzzleGame')">Play Now</button></div>
+<div class="card"><div style="font-size:35px">🎲</div><h3>Dice Fun</h3><button onclick="openGame('diceGame')">Play Now</button></div>
+<div class="card"><div style="font-size:35px">🧠</div><h3>Brain Test</h3><button onclick="openGame('brainGame')">Play Now</button></div>
+</div>
 
-    <div class="coins">
-        <h3>YOUR VIRTUAL COINS</h3>
-        <strong>🪙 1000</strong>
-        <p>Demo Coins</p>
-    </div>
-
-    <button onclick="alert('Welcome to Millat Gaming!')">
-        EXPLORE GAMES
-    </button>
+<section class="game" id="lucky">
+<h2>🎯 Lucky Target</h2>
+<p>৩০ সেকেন্ডে যত বেশি পারো টার্গেটে ক্লিক করো!</p>
+<p>সময়: <b id="time">30</b> | স্কোর: <b id="targetScore">0</b></p>
+<div id="arena"><button id="target" onclick="hitTarget()">🎯</button></div>
+<button onclick="startTarget()">Start Game</button>
+<p id="luckyMsg">শুরু করতে Start Game চাপো।</p>
+<button class="back" onclick="closeGames()">Back</button>
 </section>
 
-<section class="section">
-    <h2>🎮 OUR GAMES</h2>
-
-    <div class="games">
-
-        <div class="game">
-            <div class="emoji">🎯</div>
-            <h3>Lucky Target</h3>
-            <button onclick="alert('Coming Soon!')">PLAY NOW</button>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🧩</div>
-            <h3>Puzzle Game</h3>
-            <button onclick="alert('Coming Soon!')">PLAY NOW</button>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🎲</div>
-            <h3>Dice Fun</h3>
-            <button onclick="alert('Coming Soon!')">PLAY NOW</button>
-        </div>
-
-        <div class="game">
-            <div class="emoji">🧠</div>
-            <h3>Brain Test</h3>
-            <button onclick="alert('Coming Soon!')">PLAY NOW</button>
-        </div>
-
-    </div>
+<section class="game" id="puzzleGame">
+<h2>🧩 Puzzle Game</h2>
+<p>১ থেকে ৮ পর্যন্ত সংখ্যাগুলো সাজাও। খালি ঘরটি শেষে থাকবে।</p>
+<div id="puzzle"></div>
+<p id="puzzleMsg">নতুন খেলা শুরু করো।</p>
+<button onclick="newPuzzle()">New Puzzle</button>
+<button class="back" onclick="closeGames()">Back</button>
 </section>
 
-<footer>
-    © 2026 MILLAT GAMING
-    <p>All Rights Reserved.</p>
-</footer>
+<section class="game" id="diceGame">
+<h2>🎲 Dice Fun</h2>
+<p>অনুমান করো দুই পাশার যোগফল ৭-এর বেশি হবে, নাকি কম।</p>
+<button onclick="rollDice('high')">৭-এর বেশি</button>
+<button onclick="rollDice('low')">৭-এর কম</button>
+<div class="dice" id="dice">🎲 🎲</div>
+<p id="diceMsg">তোমার অনুমান বেছে নাও।</p>
+<button class="back" onclick="closeGames()">Back</button>
+</section>
 
+<section class="game" id="brainGame">
+<h2>🧠 Brain Test</h2>
+<p id="questionCount"></p>
+<div class="question" id="question"></div>
+<div id="answers"></div>
+<p id="brainMsg">সঠিক উত্তর দিলে ১০ কয়েন পাবে!</p>
+<button onclick="nextQuestion()" id="nextBtn" style="display:none">Next Question</button>
+<button class="back" onclick="closeGames()">Back</button>
+</section>
+</main>
+
+<footer>© 2026 MILLAT GAMING | Play for Fun</footer>
+
+<script>
+let coins = Number(localStorage.getItem("millatCoins"));
+if(!Number.isFinite(coins)) coins=1000;
+
+function updateCoins(){
+ document.getElementById("coins").textContent=coins;
+ localStorage.setItem("millatCoins",coins);
+}
+updateCoins();
+
+function reward(amount){
+ coins+=amount;
+ updateCoins();
+}
+
+function openGame(id){
+ closeGames();
+ document.getElementById(id).classList.add("active");
+ if(id==="puzzleGame") newPuzzle();
+ if(id==="brainGame") startBrain();
+}
+function closeGames(){
+ document.querySelectorAll(".game").forEach(g=>g.classList.remove("active"));
+}
+
+/* LUCKY TARGET */
+let targetTimer=null,remaining=30,targetPoints=0;
+function startTarget(){
+ clearInterval(targetTimer);
+ remaining=30;targetPoints=0;
+ document.getElementById("time").textContent=remaining;
+ document.getElementById("targetScore").textContent=targetPoints;
+ document.getElementById("luckyMsg").textContent="খেলা চলছে!";
+ document.getElementById("target").style.display="block";
+ moveTarget();
+ targetTimer=setInterval(()=>{
+  remaining--;
+  document.getElementById("time").textContent=remaining;
+  if(remaining<=0){
+   clearInterval(targetTimer);
+   document.getElementById("target").style.display="none";
+   let prize=targetPoints*2;
+   reward(prize);
+   document.getElementById("luckyMsg").textContent="খেলা শেষ! পেয়েছো "+prize+" কয়েন।";
+  }
+ },1000);
+}
+function moveTarget(){
+ let arena=document.getElementById("arena");
+ let t=document.getElementById("target");
+ t.style.left=Math.random()*(arena.clientWidth-55)+"px";
+ t.style.top=Math.random()*(arena.clientHeight-55)+"px";
+}
+function hitTarget(){
+ if(remaining<=0)return;
+ targetPoints++;
+ document.getElementById("targetScore").textContent=targetPoints;
+ moveTarget();
+}
+
+/* PUZZLE */
+let tiles=[];
+function newPuzzle(){
+ tiles=[1,2,3,4,5,6,7,8,0];
+ for(let i=0;i<120;i++){
+  let empty=tiles.indexOf(0);
+  let options=[empty-3,empty+3];
+  if(empty%3>0)options.push(empty-1);
+  if(empty%3<2)options.push(empty+1);
+  let valid=options.filter(n=>n>=0&&n<9&&Math.abs(Math.floor(n/3)-Math.floor(empty/3))+Math.abs(n%3-empty%3)===1);
+  let pick=valid[Math.floor(Math.random()*valid.length)];
+  [tiles[empty],tiles[pick]]=[tiles[pick],tiles[empty]];
+ }
+ if(tiles.every((v,i)=>v===i+1||i===8&&v===0))newPuzzle();
+ drawPuzzle();
+ document.getElementById("puzzleMsg").textContent="সংখ্যাগুলো সাজাও!";
+}
+function drawPuzzle(){
+ let board=document.getElementById("puzzle");
+ board.innerHTML="";
+ tiles.forEach((v,i)=>{
+  let b=document.createElement("button");
+  b.className="tile"+(v===0?" empty":"");
+  b.textContent=v||"";
+  b.onclick=()=>moveTile(i);
+  board.appendChild(b);
+ });
+}
+function moveTile(i){
+ let e=tiles.indexOf(0);
+ if(Math.abs(Math.floor(i/3)-Math.floor(e/3))+Math.abs(i%3-e%3)!==1)return;
+ [tiles[i],tiles[e]]=[tiles[e],tiles[i]];
+ drawPuzzle();
+ if(tiles.every((v,i)=>v===i+1||i===8&&v===0)){
+  reward(20);
+  document.getElementById("puzzleMsg").textContent="অভিনন্দন! ২০ কয়েন পেয়েছো! 🎉";
+ }
+}
+
+/* DICE */
+function rollDice(choice){
+ let a=Math.floor(Math.random()*6)+1;
+ let b=Math.floor(Math.random()*6)+1;
+ let sum=a+b;
+ document.getElementById("dice").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][a-1]+" "+["⚀","⚁","⚂","⚃","⚄","⚅"][b-1];
+ if(sum===7){
+  document.getElementById("diceMsg").textContent="যোগফল ৭! এবার কোনো পয়েন্ট নেই। আবার চেষ্টা করো।";
+ }else if((choice==="high"&&sum>7)||(choice==="low"&&sum<7)){
+  reward(10);
+  document.getElementById("diceMsg").textContent="সঠিক অনুমান! যোগফল "+sum+"। ১০ কয়েন পেয়েছো!";
+ }else{
+  document.getElementById("diceMsg").textContent="যোগফল "+sum+"। এবার অনুমান মেলেনি। আবার চেষ্টা করো!";
+ }
+}
+
+/* BRAIN TEST */
+const questions=[
+ {q:"৫ + ৭ = কত?",a:["১০","১২","১৪"],c:1},
+ {q:"এক সপ্তাহে কয় দিন?",a:["৫ দিন","৬ দিন","৭ দিন"],c:2},
+ {q:"১০ থেকে ৪ বাদ দিলে কত?",a:["৬","৫","৭"],c:0},
+ {q:"কোনটি একটি ফল?",a:["আলু","আম","পেঁয়াজ"],c:1},
+ {q:"৩ × ৪ = কত?",a:["৭","১২","১৪"],c:1},
+ {q:"বাংলা বর্ণমালার প্রথম স্বরবর্ণ কোনটি?",a:["অ","ক","ম"],c:0}
+];
+let qi=0,answered=false;
+function startBrain(){
+ qi=0;
+ showQuestion();
+}
+function showQuestion(){
+ answered=false;
+ let q=questions[qi];
+ document.getElementById("questionCount").textContent="প্রশ্ন "+(qi+1)+" / "+questions.length;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("brainMsg").textContent="সঠিক উত্তর দিলে ১০ কয়েন পাবে!";
+ document.getElementById("nextBtn").style.display="none";
+ let area=document.getElementById("answers");
+ area.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";
+  b.textContent=answer;
+  b.onclick=()=>checkAnswer(i);
+  area.appendChild(b);
+ });
+}
+function checkAnswer(i){
+ if(answered)return;
+ answered=true;
+ let q=questions[qi];
+ if(i===q.c){
+  reward(10);
+  document.getElementById("brainMsg").textContent="সঠিক উত্তর! ১০ কয়েন পেয়েছো! 🎉";
+ }else{
+  document.getElementById("brainMsg").textContent="ভুল উত্তর! সঠিক উত্তর: "+q.a[q.c];
+ }
+ document.getElementById("nextBtn").style.display="inline-block";
+}
+function nextQuestion(){
+ qi++;
+ if(qi>=questions.length){
+  document.getElementById("question").textContent="সব প্রশ্ন শেষ! দারুণ খেলেছো!";
+  document.getElementById("questionCount").textContent="খেলা শেষ";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("brainMsg").textContent="আবার খেলতে Back থেকে Brain Test খুলো।";
+  document.getElementById("nextBtn").style.display="none";
+ }else showQuestion();
+}
+</script>
 </body>
 </html>
